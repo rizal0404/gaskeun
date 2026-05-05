@@ -1,0 +1,20 @@
+{
+  "name": "gaskeun",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "build": "pnpm --filter @gaskeun/extension build",
+    "typecheck": "pnpm --filter @gaskeun/extension typecheck",
+    "lint": "pnpm --filter @gaskeun/extension lint"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^24.10.1",
+    "@typescript-eslint/eslint-plugin": "^8.48.0",
+    "@typescript-eslint/parser": "^8.48.0",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3"
+  }
+}
+

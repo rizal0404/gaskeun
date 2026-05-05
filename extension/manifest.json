@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "GASKEUN",
+  "description": "AI assistant for building and fixing Google Apps Script projects.",
+  "version": "0.0.1",
+  "action": {
+    "default_title": "GASKEUN"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://script.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["index.html", "assets/*"],
+      "matches": ["https://script.google.com/*"]
+    }
+  ],
+  "host_permissions": ["https://script.google.com/*"],
+  "permissions": ["storage"]
+}
