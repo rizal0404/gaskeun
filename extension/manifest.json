@@ -4,7 +4,8 @@
   "description": "AI assistant for building and fixing Google Apps Script projects.",
   "version": "0.0.1",
   "action": {
-    "default_title": "GASKEUN"
+    "default_title": "GASKEUN",
+    "default_popup": "popup.html"
   },
   "background": {
     "service_worker": "background.js",
@@ -12,17 +13,41 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://script.google.com/*"],
-      "js": ["content.js"],
+      "matches": [
+        "https://script.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["index.html", "assets/*"],
-      "matches": ["https://script.google.com/*"]
+      "resources": [
+        "index.html",
+        "sidebar.html",
+        "popup.html",
+        "assets/*"
+      ],
+      "matches": [
+        "https://script.google.com/*"
+      ]
     }
   ],
-  "host_permissions": ["https://script.google.com/*"],
-  "permissions": ["storage"]
+  "host_permissions": [
+    "https://script.google.com/*",
+    "http://localhost/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*",
+    "https://ai.sumopod.com/*",
+    "https://api.groq.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "permissions": [
+    "storage",
+    "tabs"
+  ]
 }

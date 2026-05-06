@@ -7,6 +7,7 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "test": "node scripts/run-tests.mjs",
     "dev": "vite build --watch"
   },
   "dependencies": {
@@ -20,4 +21,3 @@
     "@types/react-dom": "latest"
   }
 }
-

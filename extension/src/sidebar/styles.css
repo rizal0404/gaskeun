@@ -1,103 +1,644 @@
 :root {
-  color: #0f172a;
+  color: #111827;
   background: transparent;
-  font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-button {
-  border: 0;
-  border-radius: 999px;
-  background: #2563eb;
-  color: #ffffff;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-  padding: 10px 16px;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
 
 .gaskeun-shell {
+  background: linear-gradient(90deg, #eef2ff 0, #ffffff 4%, #ffffff 96%, #fff1f2 100%);
   display: flex;
-  min-height: 100vh;
   flex-direction: column;
-  gap: 16px;
-  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%);
-  padding: 18px;
+  height: 100vh;
+  overflow: hidden;
+  width: 100vw;
 }
 
 .gaskeun-header {
-  align-items: flex-start;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto auto auto auto;
+  min-height: 74px;
+  padding: 12px 18px;
 }
 
-.gaskeun-header h1,
-.gaskeun-card h2,
-.gaskeun-card p {
+.gaskeun-header h1 {
+  color: #3f3f46;
+  font-size: clamp(24px, 6vw, 32px);
+  font-weight: 900;
+  letter-spacing: -0.06em;
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gaskeun-header h1 span { color: #2563eb; }
+
+.gaskeun-upgrade-button,
+.gaskeun-credit-badge,
+.gaskeun-icon-button {
+  border: 0;
+  border-radius: 8px;
+  font-weight: 800;
+  min-height: 48px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.gaskeun-upgrade-button { background: #f4b400; color: #5f3700; }
+.gaskeun-credit-badge { align-items: center; background: #e8f1ff; color: #0b57d0; display: inline-flex; }
+.gaskeun-icon-button { background: transparent; color: #4b5563; font-size: 24px; }
+
+.gaskeun-tabs {
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gaskeun-tabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #4b5563;
+  font-size: clamp(14px, 4vw, 18px);
+  padding: 12px;
+}
+
+.gaskeun-tabs button.is-active { border-bottom-color: #0b57d0; color: #0b57d0; }
+
+.gaskeun-chat-card {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  padding: 20px 18px 14px 26px;
+}
+
+.gaskeun-messages {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  padding: 2px 14px 18px 0;
+  scrollbar-color: #9ca3af rgba(255,255,255,0.35);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.gaskeun-messages::-webkit-scrollbar {
+  width: 10px;
+}
+
+.gaskeun-messages::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.35);
+}
+
+.gaskeun-messages::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border: 2px solid rgba(255,255,255,0.35);
+  border-radius: 999px;
+}
+
+.gaskeun-message {
+  border-radius: 10px;
+  line-height: 1.45;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gaskeun-message > span {
+  display: none;
+}
+
+.gaskeun-message-user {
+  align-self: flex-end;
+  background: #e8f0fe;
+  color: #1f2937;
+  font-size: clamp(12px, 2.8vw, 14px);
+  padding: 10px 14px;
+}
+
+.gaskeun-message-user p { margin: 0; white-space: pre-wrap; }
+
+.gaskeun-message-assistant {
+  align-self: stretch;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+  overflow: visible;
+  padding: 18px 18px;
+}
+
+.gaskeun-empty-state {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  color: #64748b;
+  padding: 14px;
+}
+
+.gaskeun-rich-response {
+  font-size: clamp(13px, 2.9vw, 16px);
+  line-height: 1.55;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gaskeun-rich-text { min-width: 0; }
+.gaskeun-rich-text p { margin: 0 0 12px; }
+.gaskeun-rich-text p:last-child { margin-bottom: 0; }
+.gaskeun-rich-text h3 { font-size: clamp(15px, 3.2vw, 18px); margin: 16px 0 8px; }
+.gaskeun-list-line { padding-left: 14px; word-break: break-word; }
+.gaskeun-inline-code,
+.gaskeun-rich-text mark {
+  background: #f5f5f5;
+  border-radius: 4px;
+  color: #ff0000;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.88em;
+  padding: 1px 4px;
+}
+
+.gaskeun-code-snippet {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin: 16px 0;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.gaskeun-code-snippet header {
+  align-items: center;
+  background: #ffffff;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 8px 12px;
+  min-width: 0;
+}
+
+.gaskeun-code-snippet header span {
+  color: #4b5563;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: clamp(11px, 2.6vw, 13px);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gaskeun-code-snippet header div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.gaskeun-code-snippet button,
+.gaskeun-inline-button {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  color: #0b57d0;
+  flex: 0 0 auto;
+  font-size: clamp(12px, 2.8vw, 14px);
+  padding: 5px 9px;
+}
+
+.gaskeun-code-snippet pre {
+  background: #242933;
+  color: #d1d5db;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: clamp(11px, 2.5vw, 13px);
+  line-height: 1.55;
+  margin: 0;
+  max-height: min(420px, 48vh);
+  overflow: auto;
+  padding: 18px 20px;
+  scrollbar-gutter: stable;
+  tab-size: 2;
+}
+
+.gaskeun-code-snippet code {
+  display: block;
+  min-width: 0;
+  white-space: pre;
+}
+
+.gaskeun-prompt-form {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.gaskeun-chat-toolbar,
+.gaskeun-input-row { display: grid; gap: 8px; }
+.gaskeun-chat-toolbar { grid-template-columns: minmax(0, auto) minmax(0, auto) minmax(120px, 1fr); }
+.gaskeun-chat-toolbar button,
+.gaskeun-chat-toolbar select {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  color: #4b5563;
+  min-width: 0;
+  overflow: hidden;
+  padding: 9px 12px;
+  text-overflow: ellipsis;
+}
+
+.gaskeun-input-row { grid-template-columns: minmax(0, 1fr) 58px; }
+.gaskeun-input-row textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  min-height: 52px;
+  outline: none;
+  padding: 13px 16px;
+  resize: vertical;
+  width: 100%;
+}
+
+.gaskeun-input-row textarea:focus { border-color: #0b57d0; box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.12); }
+.gaskeun-input-row button {
+  background: #0b57d0;
+  border: 0;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 28px;
+}
+.gaskeun-input-row button:disabled { background: #93c5fd; }
+
+.gaskeun-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.gaskeun-review-card { display: none; }
+
+.gaskeun-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  color: #991b1b;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.gaskeun-popup-shell {
+  background: #f8fafc;
+  min-width: 420px;
+  padding: 14px;
+}
+
+.gaskeun-popup-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.gaskeun-popup-header strong { font-size: 20px; }
+.gaskeun-popup-header span { color: #64748b; }
+
+.gaskeun-section-heading { align-items: flex-start; display: flex; justify-content: space-between; gap: 12px; }
+.gaskeun-section-heading h2, .gaskeun-section-heading p { margin: 0; }
+.gaskeun-section-heading p { color: #64748b; font-size: 13px; }
+.gaskeun-field { display: flex; flex-direction: column; gap: 6px; }
+.gaskeun-field span, .gaskeun-check-field { color: #334155; font-size: 12px; font-weight: 700; }
+.gaskeun-field input, .gaskeun-field select {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  color: #0f172a;
+  outline: none;
+  padding: 10px 12px;
+  width: 100%;
+}
+.gaskeun-check-field { align-items: center; display: flex; gap: 8px; }
+.gaskeun-provider-hint { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; color: #475569; display: flex; flex-direction: column; font-size: 12px; gap: 4px; padding: 10px 12px; }
+.gaskeun-save-status { color: #047857 !important; font-weight: 700; }
+
+
+/* OKEGAS reference alignment overrides */
+.gaskeun-shell {
+  background: #ffffff;
+  border: 0;
+  box-shadow: none;
+}
+
+.gaskeun-header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 72px;
+  padding: 14px 16px;
 }
 
 .gaskeun-header h1 {
   font-size: 28px;
-  letter-spacing: -0.05em;
   line-height: 1;
 }
 
-.gaskeun-kicker {
-  color: #2563eb;
+.gaskeun-header-actions {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gaskeun-upgrade-button,
+.gaskeun-credit-badge {
+  align-items: center;
+  border: 0;
+  border-radius: 6px;
+  display: inline-flex;
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  margin: 0 0 6px;
-  text-transform: uppercase;
-}
-
-.gaskeun-badge {
-  border: 1px solid #bfdbfe;
-  border-radius: 999px;
-  color: #1d4ed8;
-  font-size: 12px;
   font-weight: 700;
-  padding: 6px 10px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
 }
 
-.gaskeun-card {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #dbeafe;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+.gaskeun-upgrade-button {
+  background: #f7b600;
+  color: #854000;
+}
+
+.gaskeun-credit-badge {
+  background: rgba(11, 87, 208, 0.1);
+  color: #0b57d0;
+}
+
+.gaskeun-icon-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: #5f6368;
+  display: inline-flex;
+  font-size: 20px;
+  height: 36px;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+.gaskeun-tabs button {
+  font-size: 16px;
+  padding: 13px 8px;
+}
+
+.gaskeun-chat-card {
+  flex: 1 1 auto;
+  overflow: hidden;
+  padding: 0;
+}
+
+.gaskeun-messages {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.75), rgba(255, 241, 242, 0.75));
+  padding: 16px 12px 8px 18px;
+}
+
+.gaskeun-onboarding {
+  align-self: stretch;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 100%;
+  min-height: 560px;
+  width: 100%;
+}
+
+.gaskeun-onboarding-hero {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.gaskeun-onboarding-icon {
+  color: #0b57d0;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.gaskeun-onboarding h3 {
+  color: #202124;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.gaskeun-onboarding p {
+  color: #202124;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.gaskeun-onboarding-field {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: 6px;
+  margin-bottom: 16px;
 }
 
-.gaskeun-card h2 {
-  font-size: 16px;
+.gaskeun-onboarding-field span {
+  color: #5f6368;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-.gaskeun-card p {
-  color: #475569;
-  font-size: 14px;
-  line-height: 1.55;
+.gaskeun-onboarding-field select {
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  color: #202124;
+  font-size: 13px;
+  outline: none;
+  padding: 9px 10px;
+  width: 100%;
 }
 
-.gaskeun-status-card {
+.gaskeun-onboarding-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 12px;
+}
+
+.gaskeun-onboarding-grid button {
+  align-items: flex-start;
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 12px;
+  color: #202124;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 8px;
+  min-height: 92px;
+  padding: 14px;
+  text-align: left;
+}
+
+.gaskeun-link-db-button {
   align-items: center;
-  flex-direction: row;
-  justify-content: space-between;
+  background: #e6f4ea;
+  border: 1px solid #ceead6;
+  border-radius: 8px;
+  color: #137333;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+  padding: 10px;
+  width: 100%;
 }
 
+.gaskeun-message-assistant {
+  background: rgba(255,255,255,0.94);
+}
+
+.gaskeun-prompt-form {
+  border-top: 1px solid #dadce0;
+  flex: 0 0 auto;
+  gap: 8px;
+  margin-top: 0;
+  padding: 12px 16px 14px;
+  position: relative;
+}
+
+.gaskeun-input-resize-handle {
+  align-items: center;
+  display: flex;
+  height: 8px;
+  justify-content: center;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: -4px;
+}
+
+.gaskeun-input-resize-handle span {
+  background: #dadce0;
+  border-radius: 2px;
+  height: 4px;
+  width: 36px;
+}
+
+.gaskeun-chat-toolbar {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 5px;
+}
+
+.gaskeun-chat-toolbar button,
+.gaskeun-chat-toolbar select {
+  border-radius: 4px;
+  color: #5f6368;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px;
+}
+
+.gaskeun-input-row {
+  align-items: flex-end;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 48px;
+}
+
+.gaskeun-prompt-wrap {
+  display: flex;
+  flex: 1 1 auto;
+  position: relative;
+}
+
+.gaskeun-prompt-wrap textarea {
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  box-sizing: border-box;
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  min-height: 48px;
+  padding: 10px 42px 10px 40px;
+  resize: none;
+  width: 100%;
+}
+
+.gaskeun-attach-button,
+.gaskeun-enhance-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: #5f6368;
+  display: flex;
+  height: 28px;
+  justify-content: center;
+  padding: 4px;
+  position: absolute;
+  width: 28px;
+  z-index: 5;
+}
+
+.gaskeun-attach-button {
+  bottom: 6px;
+  left: 6px;
+}
+
+.gaskeun-enhance-button {
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  bottom: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  color: #0b57d0;
+  right: 6px;
+}
+
+.gaskeun-input-row > button[type="submit"] {
+  align-items: center;
+  background: #0b57d0;
+  border: 0;
+  border-radius: 4px;
+  color: white;
+  display: flex;
+  font-size: 24px;
+  height: 48px;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (max-width: 420px) {
+  .gaskeun-header-actions { gap: 4px; }
+  .gaskeun-upgrade-button span,
+  .gaskeun-credit-badge span { display: none; }
+  .gaskeun-onboarding-grid { grid-template-columns: 1fr; }
+}

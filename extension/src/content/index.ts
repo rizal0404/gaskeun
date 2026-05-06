@@ -1,5 +1,6 @@
 import { ensureSidebarContainer } from "./sidebar-container";
-import type { GaskeunMessageResponse } from "../shared/messages";
+import { readAppsScriptContext } from "../context/apps-script-reader";
+import type { GaskeunMessage, GaskeunMessageResponse } from "../shared/messages";
 
 function initializeGaskeun(): void {
   ensureSidebarContainer();
@@ -12,3 +13,11 @@ function initializeGaskeun(): void {
 
 initializeGaskeun();
 
+chrome.runtime.onMessage.addListener((message: GaskeunMessage, _sender, sendResponse: (response: GaskeunMessageResponse) => void) => {
+  if (message.type === "GASKEUN_READ_CONTEXT") {
+    sendResponse({ ok: true, context: readAppsScriptContext() });
+    return false;
+  }
+
+  return false;
+});

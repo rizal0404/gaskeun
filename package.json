@@ -6,7 +6,8 @@
   "scripts": {
     "build": "pnpm --filter @gaskeun/extension build",
     "typecheck": "pnpm --filter @gaskeun/extension typecheck",
-    "lint": "pnpm --filter @gaskeun/extension lint"
+    "lint": "pnpm --filter @gaskeun/extension lint",
+    "test": "pnpm --filter @gaskeun/extension test"
   },
   "devDependencies": {
     "@types/chrome": "^0.1.0",
@@ -17,4 +18,3 @@
     "typescript": "^5.9.3"
   }
 }
-
